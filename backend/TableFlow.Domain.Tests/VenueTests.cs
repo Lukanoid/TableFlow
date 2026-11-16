@@ -71,9 +71,9 @@
         [InlineData(3, true)]
         [InlineData(101, false)]
         [InlineData(100, true)]
-        public void Constructor_NameLengthValidation(int lenght, bool isValid)
+        public void Constructor_NameLengthValidation(int length, bool isValid)
         {
-            string name = new string('A', lenght);
+            string name = new string('A', length);
             if (isValid)
             {
                 Venue venue = new Venue(1, 1, name, VenueType.Restaurant, "Europe/Sofia");
