@@ -1,4 +1,6 @@
-﻿namespace TableFlow.Domain
+﻿using TableFlow.Domain.Validation;
+
+namespace TableFlow.Domain
 {
     public class Venue
     {
@@ -14,9 +16,9 @@
 
         public Venue(int id, int organizationId, string name, VenueType venueType, string timeZoneId)
         {
-            ValidateId(id);
+            DomainGuards.RequirePositiveId(id, nameof(id));
             Id = id;
-            ValidateId(organizationId);
+            DomainGuards.RequirePositiveId(organizationId, nameof(organizationId));
             OrganizationId = organizationId;
 
             if (IsValidName(name))
@@ -95,14 +97,6 @@
                     "Time zone data is invalid.",
                     nameof(timeZoneId),
                     ex);
-            }
-        }
-
-        private static void ValidateId(int id)
-        {
-            if (id <= 0)
-            {
-                throw new ArgumentException("Id must be a positive integer.");
             }
         }
     }

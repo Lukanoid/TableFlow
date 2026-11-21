@@ -41,7 +41,7 @@
         {
             Action act = () => new Venue(invalidId, 1, "Valid Name", VenueType.Restaurant, "Europe/Sofia");
 
-            Assert.Throws<ArgumentException>(act);
+            Assert.Throws<ArgumentOutOfRangeException>(act);
         }
 
 
@@ -52,7 +52,7 @@
         {
             Action act = () => new Venue(1, invalidOrganizationId, "Valid Name", VenueType.Restaurant, "Europe/Sofia");
 
-            Assert.Throws<ArgumentException>(act);
+            Assert.Throws<ArgumentOutOfRangeException>(act);
         }
 
         [Fact]

@@ -1,4 +1,6 @@
-﻿namespace TableFlow.Domain
+﻿using TableFlow.Domain.Validation;
+
+namespace TableFlow.Domain
 {
     public class Table
     {
@@ -14,9 +16,9 @@
 
         public Table(int id, int venueId, string label, int capacity)
         {
-            ValidateId(id, nameof(id));
+            DomainGuards.RequirePositiveId(id, nameof(id));
             Id = id;
-            ValidateId(venueId, nameof(venueId));
+            DomainGuards.RequirePositiveId(venueId, nameof(venueId));
             VenueId = venueId;
             ValidateLabel(label);
             Label = label.Trim();
@@ -44,14 +46,6 @@
             if (capacity < 1 || capacity > 30)
             {
                 throw new ArgumentException("Capacity must be between 1 and 30.", nameof(capacity));
-            }
-        }
-
-        private static void ValidateId(int id, string paramName)
-        {
-            if (id <= 0)
-            {
-                throw new ArgumentOutOfRangeException(paramName, "Id must be a positive integer.");
             }
         }
 
